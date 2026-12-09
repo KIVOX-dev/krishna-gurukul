@@ -26,7 +26,7 @@ const enquirySchema = z.object({
   phone: z.string().regex(/^[6-9]\d{9}$/, 'Enter a 10 digit Indian mobile number'),
   email: z.string().trim().email('Please enter a valid email address'),
   childName: z.string().max(80).optional(), childAge: z.string().max(20).optional(),
-  courses: z.array(z.string()).max(8).default([]),
+  courses: z.array(z.string()).max(12).default([]),
   preferredTime: z.enum(['morning', 'evening', 'weekend', '']).optional(),
   heardFrom: z.string().max(80).optional(), message: z.string().max(800).optional(),
   type: z.enum(['enquiry', 'demo']).default('enquiry'),

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useSiteFx } from '../../utils/siteFx';
-import { ArrowRight, Brain, CheckCircle2, Eye, Flame, HandHeart, Heart, MapPin, MessageCircle, Palette, Phone, Target } from 'lucide-react';
+import { ArrowRight, Brain, CheckCircle2, Eye, Flame, HandHeart, Heart, MapPin, MessageCircle, Palette, Phone, Target, GraduationCap } from 'lucide-react';
 import { CourseIcon, Reveal, SITE, SectionHead, useCms, useCourses } from './shared';
 
 const PILLAR_ICONS = [Flame, Brain, Heart, Palette];
@@ -121,10 +121,10 @@ export default function About() {
         <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1fr_1.2fr]">
           <div className="flex flex-wrap justify-center gap-5">
             {mentors.map((m: any, i: number) => (
-              <Reveal key={m.name} delay={i * 0.06}>
+              <Reveal key={m.role} delay={i * 0.06}>
                 <div className="w-full min-w-[260px] max-w-sm rounded-[2rem] border border-peacock/10 bg-white p-6 text-center shadow-sm">
-                  {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" className="mx-auto mb-3 h-24 w-24 rounded-full object-cover ring-4 ring-marigold-soft" /> : <div className="mx-auto mb-3 grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-rose to-marigold font-display text-4xl font-extrabold text-white ring-4 ring-marigold-soft">{m.name[0]}</div>}
-                  <h3 className="text-2xl font-extrabold text-plum">{m.name}</h3><p className="font-bold text-rose">{m.role}</p><p className="mt-1 text-plum/70">{m.note}</p>
+                  {m.photo ? <img src={m.photo} alt={m.role} loading="lazy" className="mx-auto mb-3 h-24 w-24 rounded-full object-cover ring-4 ring-marigold-soft" /> : <div className="mx-auto mb-3 grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-rose to-marigold text-white ring-4 ring-marigold-soft"><GraduationCap size={44} /></div>}
+                  <h3 className="text-2xl font-extrabold text-plum">{m.role}</h3><p className="mt-1 text-plum/70">{m.note}</p>
                 </div>
               </Reveal>
             ))}

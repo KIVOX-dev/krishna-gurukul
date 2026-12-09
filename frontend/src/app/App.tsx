@@ -22,7 +22,11 @@ import { Toaster, Skeleton } from '../components/ui';
 import { useUser } from '../hooks';
 import type { Role } from '@kg/shared';
 
-const L = (f: () => Promise<any>) => lazy(f);
+// After a redeploy an open tab may ask for a page chunk that no longer exists, which blanks the whole app. Reload once to pick up the new build.
+const L = (f: () => Promise<any>) => lazy(() => f().then((m) => { sessionStorage.removeItem('chunk-reload'); return m; }).catch((e) => {
+  if (!sessionStorage.getItem('chunk-reload')) { sessionStorage.setItem('chunk-reload', '1'); window.location.reload(); return new Promise<never>(() => {}); }
+  throw e;
+}));
 const PublicLayout = L(() => import('../pages/public/PublicLayout'));
 const HomePage = L(() => import('../pages/public/Home'));
 const About = L(() => import('../pages/public/About'));
