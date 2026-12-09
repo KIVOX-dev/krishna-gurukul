@@ -10,7 +10,7 @@ import { useLayoutFx } from '../../utils/siteFx';
 
 const links = [['/', 'Home'], ['/about', 'About'], ['/courses', 'Courses'], ['/gallery', 'Gallery'], ['/demo', 'Free demo'], ['/contact', 'Contact']] as const;
 
-const GMAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Krishna Gurukul, Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641011')}`;
+const GMAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Krishna Gurukul, Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641016')}`;
 
 export default function PublicLayout() {
   const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);

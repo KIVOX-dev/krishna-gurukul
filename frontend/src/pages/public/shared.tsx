@@ -5,7 +5,7 @@ import { get } from '../../services/api';
 
 export const SITE = {
   phone: '+91 82706 65953', tel: '+918270665953', wa: import.meta.env.VITE_WHATSAPP_NUMBER ?? '918270665953', email: 'krishnagurukul2022@gmail.com',
-  address: 'Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641011',
+  address: 'Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641016',
   map: 'https://www.google.com/maps?q=Krishna+Gurukul+Pattanam+Coimbatore&output=embed',
   tagline: 'Where Tradition Meets Modern Excellence in Learning!',
 };

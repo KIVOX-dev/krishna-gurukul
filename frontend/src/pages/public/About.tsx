@@ -42,7 +42,7 @@ export default function About() {
             <SectionHeadLeft eyebrow="Our story" title="Where the gurukul spirit meets modern teaching" />
             <div className="mt-5 space-y-4 text-lg leading-relaxed text-plum/75">
               <p>Krishna Gurukul began with a simple belief: children learn best when they feel known, safe and curious. In a traditional gurukul, a teacher knew each student personally and taught with patience. We have carried that spirit into a modern classroom.</p>
-              <p>Today children here learn Abacus, Vedic Maths, school subjects and Carnatic music in small, caring batches. Lessons are hands-on and joyful. Children practise with beads, games and music, and gain confidence one step at a time.</p>
+              <p>Today children here learn Abacus, Vedic Maths, music, Hindi, Bharatanatyam, yoga, chess, drawing and all school subjects in small, caring batches. Lessons are hands-on and joyful. Children practise with beads, games and music, and gain confidence one step at a time.</p>
               <p>We also believe parents should never be left guessing. Attendance, test results with instant feedback and a friendly leaderboard that rewards effort as much as talent are shared with families clearly and kindly.</p>
             </div>
           </Reveal>

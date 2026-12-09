@@ -6,7 +6,7 @@ export default function PrivacyPolicyPage() {
     <main className="mx-auto max-w-3xl px-4 py-8 pb-16">
       <h1 className="font-display text-4xl font-extrabold text-navy">Privacy Policy</h1>
       <p className="mt-1 text-sm text-ink/60">Krishna Gurukul · Last updated 24 November 2026</p>
-      <p className="mt-4 text-base">Krishna Gurukul (Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641011) runs abacus, Vedic maths, tuition and Carnatic music classes. This policy explains what the Krishna Gurukul website and Android app collect, why, and your choices. The app is used by parents and by children (with a parent) for practice and tests. Accounts are created by the institute; we do not let strangers sign up.</p>
+      <p className="mt-4 text-base">Krishna Gurukul (Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641016) runs abacus, Vedic maths, music, Hindi, Bharatanatyam, yoga, chess, drawing and tuition classes. This policy explains what the Krishna Gurukul website and Android app collect, why, and your choices. The app is used by parents and by children (with a parent) for practice and tests. Accounts are created by the institute; we do not let strangers sign up.</p>
 
       <S h="What we collect">
         <ul className="list-disc space-y-1 pl-6">

@@ -194,7 +194,7 @@ admin.get('/faculty/:id/attendance-history', wrap(async (req, res) => {
 }));
 
 /* --------------------------------- courses -------------------------------- */
-const courseSchema = z.object({ name: z.string().min(2), type: z.enum(['abacus', 'vedic', 'tuition', 'music']).default('abacus'), levels: z.array(z.string()).default([]), description: z.string().optional(), ageGroup: z.string().optional(), duration: z.string().optional(), icon: z.string().optional(), feeFrom: z.number().optional(), feeTo: z.number().optional(), isPublic: z.boolean().default(true) });
+const courseSchema = z.object({ name: z.string().min(2), type: z.enum(['abacus', 'vedic', 'music', 'hindi', 'spoken-hindi', 'dance', 'yoga', 'chess', 'drawing', 'tuition']).default('abacus'), levels: z.array(z.string()).default([]), description: z.string().optional(), ageGroup: z.string().optional(), duration: z.string().optional(), icon: z.string().optional(), feeFrom: z.number().optional(), feeTo: z.number().optional(), isPublic: z.boolean().default(true) });
 admin.get('/courses', wrap(async (_req, res) => res.json(await Course.find().sort({ createdAt: 1 }).lean())));
 admin.post('/courses', wrap(async (req, res) => { const d = parse(courseSchema, req.body); const c = await Course.create({ ...d, slug: slug(d.name) }); await audit(req, 'create', 'course', c._id); res.status(201).json(c); }));
 admin.put('/courses/:id', wrap(async (req, res) => { const d = parse(courseSchema.partial(), req.body); res.json(await Course.findByIdAndUpdate(req.params.id, d, { new: true })); }));

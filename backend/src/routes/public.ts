@@ -49,7 +49,7 @@ pub.post('/chat', rateLimit('chat', 15, 600), wrap(async (req, res) => {
   const st = await getSettings();
   const courses: any[] = await Course.find({ isPublic: true }).lean();
   const facts = courses.map((c) => `${c.name}: ${c.description ?? ''} Age ${c.ageGroup ?? '-'}. Duration ${c.duration ?? '-'}. Levels: ${(c.levels ?? []).join(', ')}`).join('\n');
-  const info = `Krishna Gurukul, Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641011. Phone +91 82706 65953. Email krishnagurukul2022@gmail.com.\n${facts}`;
+  const info = `Krishna Gurukul, Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641016. Phone +91 82706 65953. Email krishnagurukul2022@gmail.com.\n${facts}`;
   const fallback = 'Please call us on +91 82706 65953 or use the enquiry form and we will get back within 24 hours.';
   if (!st.ai.enabled || !st.ai.chatbot) return res.json({ answer: fallback, ai: false });
   const r = await askAi({

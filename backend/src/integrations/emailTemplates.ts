@@ -5,8 +5,8 @@ const C = { navy: '#00457F', blue: '#2F8EE0', mist: '#EDF5FA', sun: '#FFA723', s
 const FONT = "'Segoe UI',Helvetica,Arial,sans-serif";
 export const SCHOOL = {
   name: 'Krishna Gurukul', tagline: 'Where Tradition Meets Modern Excellence in Learning!',
-  address: 'Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641011', phone: '+91 82706 65953', tel: '+918270665953', email: 'krishnagurukul2022@gmail.com',
-  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Krishna Gurukul, Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641011'),
+  address: 'Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641016', phone: '+91 82706 65953', tel: '+918270665953', email: 'krishnagurukul2022@gmail.com',
+  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Krishna Gurukul, Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641016'),
 };
 const base = () => env.appUrl.replace(/\/$/, '');
 const logoUrl = () => process.env.EMAIL_LOGO_URL || `${base()}/logo-mark.png`;

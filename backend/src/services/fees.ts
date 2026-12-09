@@ -66,7 +66,7 @@ export async function receiptPdf(inv: any, student: any, payment: any, receiptNo
     ['Balance', `Rs. ${balanceOf(inv)}`],
   ];
   rows.forEach(([k, v]) => { doc.fontSize(10).fillColor('#5b7186').text(k, { continued: true }).fillColor('#10263c').text(`   ${v}`); doc.moveDown(0.4); });
-  doc.moveDown(2).fontSize(8).fillColor('#5b7186').text('Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641011 · +91 82706 65953');
+  doc.moveDown(2).fontSize(8).fillColor('#5b7186').text('Near KN Hall, Peedampalli Main Road, Pattanam, Coimbatore 641016 · +91 82706 65953');
   doc.end();
   return done;
 }

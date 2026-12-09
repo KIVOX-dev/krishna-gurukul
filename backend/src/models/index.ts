@@ -28,7 +28,7 @@ export const User = mk('User', S({
 export const Course = mk('Course', S({
   name: { type: String, required: true },
   slug: { type: String, unique: true },
-  type: { type: String, enum: ['abacus', 'vedic', 'tuition', 'music'], default: 'abacus' },
+  type: { type: String, enum: ['abacus', 'vedic', 'music', 'hindi', 'spoken-hindi', 'dance', 'yoga', 'chess', 'drawing', 'tuition'], default: 'abacus' },
   levels: [String], description: String, ageGroup: String, duration: String, icon: String,
   feeFrom: Number, feeTo: Number,
   isPublic: { type: Boolean, default: true },

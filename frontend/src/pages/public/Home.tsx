@@ -30,7 +30,7 @@ const PILLAR_COPY: Record<string, string> = {
 const STAT_META = [
   { Icon: Users, text: 'Children who have learned and grown with us.' },
   { Icon: Award, text: 'Of patient, hands-on classroom teaching.' },
-  { Icon: BookOpen, text: 'Abacus, Vedic Maths, Tuition and Carnatic Music.' },
+  { Icon: BookOpen, text: 'Abacus, Vedic Maths, Music, Hindi, Bharatanatyam, Yoga, Chess, Drawing and Tuition.' },
   { Icon: Layers, text: 'Structured steps from first beads to champion.' },
 ];
 const STEPS = [
@@ -59,7 +59,7 @@ function Stars({ value }: { value: number }) {
 
 export default function Home() {
   const cms = useCms().data ?? {}; const courses = useCourses();
-  const hero = cms.home?.hero ?? { title: SITE.tagline, subtitle: 'Abacus, Vedic Maths, Academic Tuition and Carnatic Music in Pattanam, Coimbatore.' };
+  const hero = cms.home?.hero ?? { title: SITE.tagline, subtitle: 'Abacus, Vedic Maths, Music, Hindi, Bharatanatyam, Yoga, Chess, Drawing and all-subject tuition in Pattanam, Coimbatore.' };
   const pillars = cms.home?.pillars ?? { title: 'Why families choose us', items: [{ t: 'Tradition', d: 'Rooted values and time-tested methods.' }, { t: 'Concentration', d: 'Mental maths that trains focus.' }, { t: 'Confidence', d: 'Small batches where every child is heard.' }, { t: 'Creativity', d: 'Music and thinking games alongside the sums.' }] };
   const stats = cms.home?.stats?.items?.length ? cms.home.stats.items : FALLBACK_STATS;
   const mentors = cms.home?.faculty ?? { title: 'The mentors behind our success', items: [] };
@@ -76,7 +76,7 @@ export default function Home() {
         <div className="pointer-events-none hero-blob-b absolute -right-20 top-40 h-96 w-96 rounded-full bg-peacock/15 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_1fr]">
           <div className="hero-copy">
-            <p className="hero-pill inline-flex items-center gap-2 rounded-full border border-peacock/15 bg-white px-4 py-2 text-sm font-bold text-peacock-deep shadow-sm"><MapPin size={16} className="text-rose" />Pattanam, Coimbatore · Abacus · Vedic · Tuition · Carnatic</p>
+            <p className="hero-pill inline-flex items-center gap-2 rounded-full border border-peacock/15 bg-white px-4 py-2 text-sm font-bold text-peacock-deep shadow-sm"><MapPin size={16} className="text-rose" />Pattanam, Coimbatore · Abacus · Vedic · Music · Hindi · Dance · Yoga · Chess · Drawing</p>
               <h1 className="mt-5 text-[2.75rem] font-extrabold leading-[1.05] text-plum sm:text-6xl xl:text-7xl">
                 {words.map((w, i) => <span key={i} className="inline-block overflow-hidden pb-1 align-bottom"><span className={`hero-word inline-block ${/^(tradition|modern|excellence)$/i.test(w) ? (i % 2 ? 'text-rose' : 'text-peacock') : ''}`}>{w}&nbsp;</span></span>)}
               </h1>
@@ -105,7 +105,7 @@ export default function Home() {
       {/* MARQUEE */}
       <div className="overflow-hidden bg-peacock-deep py-4 text-white" aria-hidden>
         <div data-marquee="34" className="flex w-max font-display text-xl font-extrabold">
-          {[0, 1].flatMap((k) => ['Abacus', 'Vedic Maths', 'Academic Tuition', 'Carnatic Music', 'Mental Maths', 'Concentration', 'Confidence'].map((t) => <span key={`${k}${t}`} className="flex items-center gap-12 whitespace-nowrap pr-12">{t}<span className="text-marigold">✦</span></span>))}
+          {[0, 1].flatMap((k) => ['Abacus', 'Vedic Maths', 'All Subject Tuition', 'Music & Slokas', 'Hindi', 'Bharatanatyam', 'Yoga', 'Chess', 'Drawing', 'Mental Maths', 'Concentration', 'Confidence'].map((t) => <span key={`${k}${t}`} className="flex items-center gap-12 whitespace-nowrap pr-12">{t}<span className="text-marigold">✦</span></span>))}
         </div>
       </div>
 

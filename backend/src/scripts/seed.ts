@@ -16,6 +16,12 @@ export async function seed(demo: boolean) {
     { name: 'Vedic Maths', slug: 'vedic-maths', type: 'vedic', icon: 'vedic', ageGroup: '9 – 16 years', duration: '6 months', feeFrom: 900, feeTo: 1300, levels: ['Foundation', 'Intermediate', 'Advanced'], description: 'Ancient sutras for calculating faster than ever — squares, multiplication, divisibility and more.' },
     { name: 'Academic Tuition', slug: 'academic-tuition', type: 'tuition', icon: 'tuition', ageGroup: 'Class 1 – 10', duration: 'Academic year', feeFrom: 1000, feeTo: 2000, levels: ['Primary', 'Middle', 'Secondary'], description: 'Caring small-group tuition in school subjects with regular tests and personal attention.' },
     { name: 'Carnatic Music', slug: 'carnatic-music', type: 'music', icon: 'music', ageGroup: '6 years & above', duration: 'Ongoing grades', feeFrom: 800, feeTo: 1500, levels: ['Beginner', 'Grade 1', 'Grade 2', 'Grade 3'], description: 'Traditional Carnatic vocal training with Akila (8+ years of teaching) — sarali varisai to kritis.' },
+    { name: 'Hindi Prachar Sabha Exams', slug: 'hindi-sabha-exam', type: 'hindi', icon: 'hindi', ageGroup: 'School children', duration: 'Exam-wise levels', levels: [], description: 'Coaching for Hindi Prachar Sabha examinations, level by level.' },
+    { name: 'Spoken Hindi', slug: 'spoken-hindi', type: 'spoken-hindi', icon: 'hindi', ageGroup: 'Children and adults', duration: 'Ongoing', levels: [], description: 'Learn to speak Hindi confidently in everyday situations.' },
+    { name: 'Bharatanatyam', slug: 'bharatanatyam', type: 'dance', icon: 'dance', ageGroup: '5 years & above', duration: 'Ongoing', levels: [], description: 'Classical Bharatanatyam training: adavus, mudras, expression and rhythm.' },
+    { name: 'Yoga', slug: 'yoga', type: 'yoga', icon: 'yoga', ageGroup: 'All ages', duration: 'Ongoing', levels: [], description: 'Yoga for flexibility, focus and calm.' },
+    { name: 'Chess', slug: 'chess', type: 'chess', icon: 'chess', ageGroup: '6 years & above', duration: 'Ongoing', levels: [], description: 'Chess from first moves to tactics, building strategy and patience.' },
+    { name: 'Drawing', slug: 'drawing', type: 'drawing', icon: 'drawing', ageGroup: 'All ages', duration: 'Ongoing', levels: [], description: 'Drawing and colour classes that grow creativity and observation.' },
   ];
   for (const c of courseDefs) await Course.updateOne({ slug: c.slug }, { $setOnInsert: c }, { upsert: true });
   const courses: any[] = await Course.find().lean();
@@ -24,7 +30,7 @@ export async function seed(demo: boolean) {
     if (!(await FeePlan.exists({ courseId: by(slug)._id }))) await FeePlan.create({ courseId: by(slug)._id, name: `${by(slug).name} monthly`, amount, cycle: 'monthly', dueDay: 5, lateFee: 50 });
 
   const cms = [
-    ['home', 'hero', { title: 'Where Tradition Meets Modern Excellence in Learning!', subtitle: 'Abacus, Vedic Maths, Academic Tuition and Carnatic Music in Pattanam, Coimbatore.' }],
+    ['home', 'hero', { title: 'Where Tradition Meets Modern Excellence in Learning!', subtitle: 'Abacus, Vedic Maths, Music, Hindi, Bharatanatyam, Yoga, Chess, Drawing and all-subject tuition in Pattanam, Coimbatore.' }],
     ['home', 'pillars', { title: 'Our Pillars', items: [{ t: 'Tradition', d: 'Rooted in Indian gurukul values.' }, { t: 'Concentration', d: 'Focus built bead by bead.' }, { t: 'Confidence', d: 'Little learners who speak up.' }, { t: 'Creativity', d: 'Curiosity that keeps growing.' }] }],
     ['home', 'faculty', { title: 'The Mentors Behind Our Success', items: [{ name: 'Akila', role: 'Carnatic Music', note: '8+ years of teaching experience' }] }],
     ['home', 'testimonials', { items: [{ n: 'Priya S.', t: 'My son now solves sums faster than I can type them on a calculator!' }, { n: 'Rajesh K.', t: 'The teachers are patient and the weekly leaderboard keeps my daughter excited to practise.' }, { n: 'Meena R.', t: 'Akila madam is wonderful. Music class is my daughter’s favourite hour.' }] }],
