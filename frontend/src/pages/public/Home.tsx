@@ -76,7 +76,7 @@ export default function Home() {
         <div className="pointer-events-none hero-blob-b absolute -right-20 top-40 h-96 w-96 rounded-full bg-peacock/15 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_1fr]">
           <div className="hero-copy">
-            <p className="hero-pill inline-flex items-center gap-2 rounded-full border border-peacock/15 bg-white px-4 py-2 text-sm font-bold text-peacock-deep shadow-sm"><MapPin size={16} className="text-rose" />Pattanam, Coimbatore · Abacus · Vedic · Music · Hindi · Dance · Yoga · Chess · Drawing</p>
+            <p className="hero-pill inline-flex items-center gap-2 rounded-full border border-peacock/15 bg-white px-4 py-2 text-sm font-bold text-peacock-deep shadow-sm"><MapPin size={16} className="text-rose" />Pattanam, Coimbatore 641016</p>
               <h1 className="mt-5 text-[2.75rem] font-extrabold leading-[1.05] text-plum sm:text-6xl xl:text-7xl">
                 {words.map((w, i) => <span key={i} className="inline-block overflow-hidden pb-1 align-bottom"><span className={`hero-word inline-block ${/^(tradition|modern|excellence)$/i.test(w) ? (i % 2 ? 'text-rose' : 'text-peacock') : ''}`}>{w}&nbsp;</span></span>)}
               </h1>
