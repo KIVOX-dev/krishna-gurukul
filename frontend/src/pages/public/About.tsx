@@ -62,7 +62,7 @@ export default function About() {
       {/* WHAT WE TEACH */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-5">
-          <SectionHead eyebrow="What we teach" title="Four programmes, one family" sub="Choose one, or combine them. Our teachers help you plan." />
+          <SectionHead eyebrow="What we teach" title="Ten programmes, one family" sub="Choose one, or combine them. Our teachers help you plan." />
           <div data-stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {(courses.data ?? []).map((c: any, i: number) => (
               <div key={c._id}>

@@ -34,7 +34,7 @@ export async function seed(demo: boolean) {
     ['home', 'pillars', { title: 'Our Pillars', items: [{ t: 'Tradition', d: 'Rooted in Indian gurukul values.' }, { t: 'Concentration', d: 'Focus built bead by bead.' }, { t: 'Confidence', d: 'Little learners who speak up.' }, { t: 'Creativity', d: 'Curiosity that keeps growing.' }] }],
     ['home', 'faculty', { title: 'The Mentors Behind Our Success', items: [{ name: 'Akila', role: 'Carnatic Music', note: '8+ years of teaching experience' }] }],
     ['home', 'testimonials', { items: [{ n: 'Priya S.', t: 'My son now solves sums faster than I can type them on a calculator!' }, { n: 'Rajesh K.', t: 'The teachers are patient and the weekly leaderboard keeps my daughter excited to practise.' }, { n: 'Meena R.', t: 'Akila madam is wonderful. Music class is my daughter’s favourite hour.' }] }],
-    ['home', 'stats', { items: [{ n: 500, s: '+', l: 'Happy students' }, { n: 8, s: '+', l: 'Years of teaching' }, { n: 4, s: '', l: 'Programmes' }, { n: 10, s: '', l: 'Abacus levels' }] }],
+    ['home', 'stats', { items: [{ n: 500, s: '+', l: 'Happy students' }, { n: 8, s: '+', l: 'Years of teaching' }, { n: 10, s: '', l: 'Programmes' }, { n: 10, s: '', l: 'Abacus levels' }] }],
   ] as const;
   for (const [page, section, content] of cms) await Cms.updateOne({ page, section }, { $setOnInsert: { content } }, { upsert: true });
 

@@ -112,7 +112,7 @@ export default function Home() {
       {/* COURSES */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-5">
-          <SectionHead eyebrow="Our courses" title={<>Learn what <span className="text-peacock">lights them up</span></>} sub="Four programmes, one friendly gurukul." />
+          <SectionHead eyebrow="Our courses" title={<>Learn what <span className="text-peacock">lights them up</span></>} sub="Ten programmes, one friendly gurukul." />
           <div data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {(courses.data ?? []).map((c: any, i: number) => (
               <div key={c._id}>
