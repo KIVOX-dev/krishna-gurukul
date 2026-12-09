@@ -1,3 +1,4 @@
+import { ErrorBoundary } from '../components/ErrorBoundary';
 import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { restoreSession } from '../services/api';
@@ -102,7 +103,7 @@ function NativeHome() {
 }
 
 export default function App() {
-  const user = useUser(); const navigate = useNavigate(); const native = useNative();
+  const user = useUser(); const navigate = useNavigate(); const routeLoc = useLocation(); const native = useNative();
   useEffect(() => {
     restoreSession(); // cookie on web, secure storage in the app
     applyTheme();
@@ -113,7 +114,7 @@ export default function App() {
   void user; void Sparkles; void Users; void api;
   return (
     <>
-      <Suspense fallback={<div className="p-8"><Skeleton className="h-64" /></div>}>
+      <ErrorBoundary resetKey={routeLoc.pathname}><Suspense fallback={<div className="p-8"><Skeleton className="h-64" /></div>}>
         <Routes>
           <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="delete-account" element={<DeleteAccountPage />} />
@@ -145,7 +146,7 @@ export default function App() {
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </Suspense>
+      </Suspense></ErrorBoundary>
       <Toaster /><NativeDialogs /><OfflineBanner />
     </>
   );

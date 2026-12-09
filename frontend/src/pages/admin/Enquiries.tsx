@@ -5,7 +5,7 @@ import { download, errMsg, get, post, put } from '../../services/api';
 import { toast } from '../../store';
 import { useDevice } from '../../hooks';
 import { Badge, Button, Card, ErrorState, Field, Input, Modal, PageTitle, Select, SkeletonList, Stat, statusTone } from '../../components/ui';
-import { EnquiryKanban, STAGES } from '../../components/enquiry';
+import { STAGES } from '../../components/enquiry';
 
 export default function Enquiries() {
   const { isDesktop } = useDevice(); const qc = useQueryClient();
@@ -21,6 +21,40 @@ export default function Enquiries() {
   const act = async (fn: () => Promise<any>, ok: string) => { try { await fn(); toast.ok(ok); reload(); } catch (e) { toast.err(errMsg(e)); } };
   const move = (id: string, stage: string) => act(() => put(`/admin/enquiries/${id}`, { stage }), `Moved to ${stage}`);
   const wa = (e: any) => `https://wa.me/91${e.phone}?text=${encodeURIComponent(`Hi ${e.name}, this is Krishna Gurukul.`)}`;
+  const today = new Date(new Date().setHours(0, 0, 0, 0));
+  const table = () => !(q.data ?? []).length ? <Card><p className="py-6 text-center text-ink/60">No enquiries found</p></Card> : (
+    <div className="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-sky/10">
+      <table className="w-full text-left">
+        <thead className="bg-sky/5 text-xs font-extrabold uppercase tracking-wide text-ink/50">
+          <tr>{['Parent', 'Child', 'Courses', 'Source', 'Stage', 'Follow-up', 'Received', ''].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr>
+        </thead>
+        <tbody className="divide-y divide-sky/10">
+          {q.data.map((e: any) => {
+            const late = e.followUpAt && new Date(e.followUpAt) < today && !['Joined', 'Not interested'].includes(e.stage);
+            return (
+              <tr key={e._id} onClick={() => setOpen(e)} className="cursor-pointer transition hover:bg-sky/5">
+                <td className="px-4 py-3"><p className="font-bold text-navy">{e.name}</p><p className="text-sm text-ink/60">{e.phone}</p></td>
+                <td className="px-4 py-3 text-sm">{e.childName || '–'}{e.childAge ? <span className="text-ink/50"> ({e.childAge})</span> : null}</td>
+                <td className="max-w-[200px] px-4 py-3 text-sm">{(e.courses ?? []).join(', ') || '–'}</td>
+                <td className="px-4 py-3 text-sm capitalize text-ink/70">{e.source || '–'}</td>
+                <td className="px-4 py-3" onClick={(x) => x.stopPropagation()}>
+                  <Select value={e.stage} onChange={(x) => move(e._id, x.target.value)} className="!min-h-10 !w-auto !py-1 text-sm" aria-label="Stage">{STAGES.map((s) => <option key={s}>{s}</option>)}</Select>
+                </td>
+                <td className={`px-4 py-3 text-sm ${late ? 'font-bold text-red-600' : 'text-ink/70'}`}>{e.followUpAt ? new Date(e.followUpAt).toLocaleDateString('en-IN') : '–'}</td>
+                <td className="px-4 py-3 text-sm text-ink/60">{new Date(e.createdAt).toLocaleDateString('en-IN')}</td>
+                <td className="px-4 py-3" onClick={(x) => x.stopPropagation()}>
+                  <div className="flex justify-end gap-1.5">
+                    <a className="btn-blue btn-sm btn" href={`tel:${e.phone}`} aria-label="Call"><Phone size={16} /></a>
+                    <a className="btn btn-sm bg-[#25D366] text-white" href={wa(e)} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={16} /></a>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
   return (
     <div>
       <PageTitle title="Enquiries" sub="Mini CRM: from first call to joined" right={<Button variant="ghost" onClick={() => download('/admin/enquiries.xlsx', 'enquiries.xlsx')}><Download size={16} />Excel</Button>} />
@@ -29,7 +63,7 @@ export default function Enquiries() {
         <Select value={f.stage} onChange={(e) => setF({ ...f, stage: e.target.value })}><option value="">All stages</option>{STAGES.map((s) => <option key={s}>{s}</option>)}</Select>
         <Select value={f.course} onChange={(e) => setF({ ...f, course: e.target.value })}><option value="">All courses</option>{(courses.data ?? []).map((c: any) => <option key={c._id}>{c.name}</option>)}</Select>
         <Input placeholder="Source" value={f.source} onChange={(e) => setF({ ...f, source: e.target.value })} aria-label="Source" /></Card>
-      {q.isLoading ? <SkeletonList /> : q.error ? <ErrorState error={q.error} retry={() => q.refetch()} /> : isDesktop && !f.stage ? <EnquiryKanban rows={q.data} onMove={move} onOpen={setOpen} /> : (
+      {q.isLoading ? <SkeletonList /> : q.error ? <ErrorState error={q.error} retry={() => q.refetch()} /> : isDesktop ? table() : (
         <div className="space-y-3">{q.data.map((e: any) => <Card key={e._id} onClick={() => setOpen(e)} className="cursor-pointer"><div className="flex items-center justify-between"><p className="font-display text-xl font-bold text-navy">{e.name}</p><Badge tone={statusTone(e.stage)}>{e.stage}</Badge></div><p className="text-sm text-ink/60">{e.childName} · {(e.courses ?? []).join(', ')} · {new Date(e.createdAt).toLocaleDateString('en-IN')}</p><div className="mt-2 flex gap-2" onClick={(x) => x.stopPropagation()}><a className="btn-blue btn-sm btn" href={`tel:${e.phone}`}><Phone size={16} />Call</a><a className="btn btn-sm bg-[#25D366] text-white" href={wa(e)} target="_blank" rel="noreferrer"><MessageCircle size={16} />WhatsApp</a></div></Card>)}</div>
       )}
       <Modal open={!!cur} onClose={() => setOpen(null)} title={cur?.name ?? ''} wide>
