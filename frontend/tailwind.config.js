@@ -2,6 +2,8 @@
 export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  // Button builds `btn-${variant}` dynamically, so purge can't see these.
+  safelist: ['btn-primary', 'btn-blue', 'btn-sun', 'btn-ghost', 'btn-sm'],
   theme: {
     extend: {
       colors: {
