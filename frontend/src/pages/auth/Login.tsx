@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { post, errMsg } from '../../services/api';
@@ -14,7 +15,7 @@ export default function Login() {
   const [step, setStep] = useState<'start' | 'otp'>('start');
   const [email, setEmail] = useState(''); const [code, setCode] = useState('');
   const [identifier, setId] = useState(''); const [password, setPw] = useState('');
-  const [busy, setBusy] = useState(false); const [adminOtp, setAdminOtp] = useState(false);
+  const [showPw, setShowPw] = useState(false); const [busy, setBusy] = useState(false); const [adminOtp, setAdminOtp] = useState(false);
   if (user) return <Navigate to={homeFor(user.role)} replace />;
 
   const done = (d: any) => { useAuth.getState().setSession(d.accessToken, d.user); nav(homeFor(d.user.role), { replace: true }); };
@@ -53,7 +54,8 @@ export default function Login() {
         ) : (
           <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); staffLogin(); }}>
             <Field label="Email" hint="Use the email address the institute registered for you."><Input type="email" inputMode="email" value={identifier} onChange={(e) => setId(e.target.value)} autoComplete="username" placeholder="you@example.com" required /></Field>
-            <Field label="Password"><Input type="password" value={password} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" required /></Field>
+            <Field label="Password"><div className="relative"><Input type={showPw ? 'text' : 'password'} value={password} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" required className="pr-14" />
+              <button type="button" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? 'Hide password' : 'Show password'} aria-pressed={showPw} className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-ink/60 hover:bg-sky/10">{showPw ? <EyeOff size={20} /> : <Eye size={20} />}</button></div></Field>
             <Button type="submit" loading={busy} className="w-full">Sign in</Button>
           </form>
         )}
